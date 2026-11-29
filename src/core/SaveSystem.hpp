@@ -7,6 +7,8 @@ struct SaveData {
     float mouseSensitivity = 0.0025f;
     float fov = 80.0f;
     int language = 0; // 0 = EN, 1 = RU
+    int msaa = 1;     // 1 = ON (MSAA 4x), 0 = OFF
+    int vsync = 1;    // 1 = ON, 0 = OFF
 };
 
 class SaveSystem {
@@ -19,6 +21,8 @@ public:
         out << "mouseSensitivity " << data.mouseSensitivity << "\n";
         out << "fov " << data.fov << "\n";
         out << "language " << data.language << "\n";
+        out << "msaa " << data.msaa << "\n";
+        out << "vsync " << data.vsync << "\n";
     }
 
     static SaveData Load(const std::string& filename = "save.cfg") {
@@ -32,6 +36,8 @@ public:
             else if (key == "mouseSensitivity") in >> data.mouseSensitivity;
             else if (key == "fov") in >> data.fov;
             else if (key == "language") in >> data.language;
+            else if (key == "msaa") in >> data.msaa;
+            else if (key == "vsync") in >> data.vsync;
         }
         return data;
     }

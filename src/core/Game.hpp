@@ -28,6 +28,9 @@ private:
     Font font_{};
     bool hasCustomFont_ = false;
 
+    Texture2D blockTex_{};
+    Model cubeModel_{};
+
     Camera3D camera_{};
     Player player_;
     LevelGenerator generator_;
@@ -36,6 +39,7 @@ private:
     int score_ = 0;
 
     void LoadCustomFont();
+    void InitTextures();
     void DrawUiText(const char* text, int x, int y, int fontSize, Color color) const;
     void DrawCenteredText(const char* text, int y, int fontSize, Color color) const;
 
